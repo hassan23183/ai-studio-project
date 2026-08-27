@@ -1,0 +1,6 @@
+{
+  "name": "Prompterra AI",
+  "description": "Modern AI Image & Media Generator with instant generation, aspect ratio controls, and style rendering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

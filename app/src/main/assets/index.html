@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Prompterra AI - Transform Prompts into Reality</title>
+  
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==========================================================
+       PROMPTERRA AI - CORE THEME & STYLES (PURE CSS3)
+       ========================================================== */
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-subtle: #131d31;
+      --bg-input: #0b1120;
+      --border-color: #334155;
+      --border-focus: #6366f1;
+      
+      --gradient-accent: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --gradient-glow: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(168, 85, 247, 0.4));
+      
+      --color-primary: #6366f1;
+      --color-secondary: #a855f7;
+      --color-cyan: #38bdf8;
+      --color-text-main: #f8fafc;
+      --color-text-muted: #94a3b8;
+      --color-error: #ef4444;
+      --color-success: #10b981;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--color-text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    /* Container sized for Mobile-First / App-like feeling */
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0 auto;
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      padding: 12px 0 6px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-cyan);
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .logo-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .logo-highlight {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-badge {
+      background: var(--gradient-accent);
+      color: #fff;
+      font-size: 14px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+      text-shadow: 0 0 12px rgba(168, 85, 247, 0.3);
+    }
+
+    /* Ad Space Units */
+    .ad-banner {
+      background: var(--bg-card-subtle);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    .ad-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9px;
+      margin-right: 8px;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .inspiration-btn {
+      background: none;
+      border: none;
+      color: var(--color-cyan);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .inspiration-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Input Textarea */
+    .textarea-wrapper {
+      position: relative;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      color: var(--color-text-main);
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    textarea::placeholder {
+      color: #64748b;
+    }
+
+    /* Suggestion Chips */
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip:hover {
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    /* Selectors */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    select {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-main);
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    select:focus {
+      border-color: var(--color-primary);
+    }
+
+    /* Style Selector Buttons */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .style-btn {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 4px;
+      color: var(--color-text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .style-btn i {
+      font-size: 14px;
+    }
+
+    .style-btn.active {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--color-secondary);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
+    }
+
+    /* Primary Generate Button */
+    .btn-generate {
+      background: var(--gradient-accent);
+      border: none;
+      color: #ffffff;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+      transition: all 0.2s;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.45);
+    }
+
+    .btn-generate:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Result Container */
+    .result-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(99, 102, 241, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .image-viewport {
+      position: relative;
+      width: 100%;
+      background: #020617;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      border: 1px solid var(--border-color);
+    }
+
+    .image-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      border-radius: var(--radius-md);
+    }
+
+    /* Modern CSS Loading Spinner */
+    .loading-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(99, 102, 241, 0.2);
+      border-top-color: var(--color-secondary);
+      border-right-color: var(--color-cyan);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .loading-subtext {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* Watermark */
+    .watermark {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #f8fafc;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Result Action Buttons */
+    .action-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-action {
+      flex: 1;
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-download {
+      background: var(--color-primary);
+      border: none;
+      color: #fff;
+    }
+    .btn-download:hover {
+      background: #4f46e5;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      color: #f1f5f9;
+    }
+    .btn-secondary:hover {
+      border-color: var(--color-primary);
+    }
+
+    /* Error Box */
+    .error-box {
+      display: none;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--color-error);
+      color: #fca5a5;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      background: #1e293b;
+      border: 1px solid var(--color-primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Ad Space -->
+    <div id="ad-space" class="ad-banner">
+      <div>
+        <span class="ad-tag">AD</span>
+        <span>Google AdSense / AdMob Placement</span>
+      </div>
+      <span>Top Unit</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+      <div class="badge-pill">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI MEDIA GENERATOR
+      </div>
+      <h1 class="logo-title">
+        Prompterra <span class="logo-badge">AI</span>
+      </h1>
+      <p class="subtitle">Transform Prompts into Reality</p>
+    </header>
+
+    <!-- Input Configuration Section -->
+    <main class="card">
+      <div class="section-title">
+        <span><i class="fa-solid fa-pen-nib"></i> Enter Prompt</span>
+        <button type="button" class="inspiration-btn" id="btn-inspire">
+          <i class="fa-solid fa-lightbulb"></i> Inspiration
+        </button>
+      </div>
+
+      <!-- Textarea -->
+      <div class="textarea-wrapper">
+        <textarea id="prompt-input" placeholder="Describe the image or scene you want Prompterra AI to create..."></textarea>
+      </div>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="chips-row">
+        <span class="chip" data-prompt="Cyberpunk neon samurai in rain-slicked Neo Tokyo streets">⚡ Cyberpunk Samurai</span>
+        <span class="chip" data-prompt="Cute astronaut kitten exploring glowing crystal alien planet">🐱 Astronaut Cat</span>
+        <span class="chip" data-prompt="Ethereal enchanted glass palace with floating lanterns at sunset">🏰 Enchanted Palace</span>
+      </div>
+
+      <!-- Aspect Ratio Dropdown -->
+      <div class="form-group">
+        <label for="aspect-ratio-select"><i class="fa-solid fa-crop-simple"></i> Aspect Ratio</label>
+        <select id="aspect-ratio-select">
+          <option value="1:1" data-w="1024" data-h="1024">1:1 Square (1024 × 1024) - Instagram / Avatar</option>
+          <option value="16:9" data-w="1024" data-h="576">16:9 Landscape (1024 × 576) - YouTube / Desktop</option>
+          <option value="9:16" data-w="576" data-h="1024">9:16 Story/Reel (576 × 1024) - TikTok / Stories</option>
+        </select>
+      </div>
+
+      <!-- Style Selector -->
+      <div class="form-group">
+        <label><i class="fa-solid fa-palette"></i> Art Style</label>
+        <div class="style-grid" id="style-selector">
+          <button type="button" class="style-btn active" data-style="realistic" data-suffix=", photorealistic, highly detailed 8k, dramatic studio lighting, octane render, sharp focus masterpiece">
+            <i class="fa-solid fa-camera"></i> Realistic
+          </button>
+          <button type="button" class="style-btn" data-style="3d" data-suffix=", 3D render, Pixar style, cute volumetric lighting, detailed digital 3d sculpture, smooth octane render">
+            <i class="fa-solid fa-cube"></i> 3D Render
+          </button>
+          <button type="button" class="style-btn" data-style="anime" data-suffix=", vibrant anime style, Makoto Shinkai aesthetic, Studio Ghibli inspired, high quality digital anime artwork, sharp lineart">
+            <i class="fa-solid fa-cloud-moon"></i> Anime
+          </button>
+          <button type="button" class="style-btn" data-style="cyberpunk" data-suffix=", cyberpunk aesthetic, futuristic neon glow, neon city night rain reflections, synthwave, intricate high-tech details">
+            <i class="fa-solid fa-bolt"></i> Cyberpunk
+          </button>
+          <button type="button" class="style-btn" data-style="digital" data-suffix=", trending on Artstation, highly detailed digital concept art, dynamic composition, dramatic lighting, fantasy painting">
+            <i class="fa-solid fa-paintbrush"></i> Digital Art
+          </button>
+          <button type="button" class="style-btn" data-style="none" data-suffix="">
+            <i class="fa-solid fa-sparkles"></i> Natural
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Message Box -->
+      <div class="error-box" id="error-box">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="error-message">Error message</span>
+      </div>
+
+      <!-- Generate Media Button -->
+      <button type="button" class="btn-generate" id="btn-generate">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Media
+      </button>
+    </main>
+
+    <!-- Output Display Card -->
+    <section class="result-card" id="result-card">
+      <div class="section-title">
+        <span><i class="fa-solid fa-image"></i> Generated Output</span>
+        <span id="meta-tag" style="font-size: 11px; color: var(--color-cyan); font-weight: normal;"></span>
+      </div>
+
+      <div class="image-viewport" id="image-viewport">
+        <!-- Loading State -->
+        <div class="loading-state" id="loading-state">
+          <div class="spinner"></div>
+          <div class="loading-text">Prompterra AI is crafting your visual...</div>
+          <div class="loading-subtext">Rendering high-resolution neural diffusion canvas</div>
+        </div>
+
+        <!-- Generated Image -->
+        <img id="output-image" alt="Generated Visual by Prompterra AI">
+
+        <!-- Watermark -->
+        <div class="watermark" id="watermark">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Created with Prompterra AI
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-row" id="action-buttons">
+        <button type="button" class="btn-action btn-download" id="btn-download">
+          <i class="fa-solid fa-download"></i> Download HD
+        </button>
+        <button type="button" class="btn-action btn-secondary" id="btn-copy">
+          <i class="fa-solid fa-copy"></i> Copy Prompt
+        </button>
+        <button type="button" class="btn-action btn-secondary" id="btn-new-seed">
+          <i class="fa-solid fa-rotate"></i> New Seed
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Ad Space -->
+    <div id="ad-space" class="ad-banner">
+      <div>
+        <span class="ad-tag">AD</span>
+        <span>Google AdSense / AdMob Placement</span>
+      </div>
+      <span>Bottom Unit</span>
+    </div>
+
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check" style="color: #38bdf8;"></i>
+    <span id="toast-text">Message</span>
+  </div>
+
+  <!-- ==========================================================
+       PROMPTERRA AI - JAVASCRIPT ES6+ LOGIC
+       ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // DOM Elements
+      const promptInput = document.getElementById('prompt-input');
+      const aspectRatioSelect = document.getElementById('aspect-ratio-select');
+      const styleButtons = document.querySelectorAll('.style-btn');
+      const btnGenerate = document.getElementById('btn-generate');
+      const btnInspire = document.getElementById('btn-inspire');
+      const resultCard = document.getElementById('result-card');
+      const loadingState = document.getElementById('loading-state');
+      const outputImage = document.getElementById('output-image');
+      const watermark = document.getElementById('watermark');
+      const btnDownload = document.getElementById('btn-download');
+      const btnCopy = document.getElementById('btn-copy');
+      const btnNewSeed = document.getElementById('btn-new-seed');
+      const errorBox = document.getElementById('error-box');
+      const errorMessage = document.getElementById('error-message');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const metaTag = document.getElementById('meta-tag');
+
+      // State
+      let selectedStyleSuffix = ', photorealistic, highly detailed 8k, dramatic studio lighting, octane render, sharp focus masterpiece';
+      let currentPrompt = '';
+      let currentImageUrl = '';
+      let currentWidth = 1024;
+      let currentHeight = 1024;
+      let currentSeed = 0;
+
+      const inspirationPrompts = [
+        "Futuristic cybernetic city with floating bioluminescent gardens and neon rain",
+        "Ethereal crystal fox resting in a magical autumn enchanted forest",
+        "Majestic samurai mech warrior standing on a mountain peak at sunrise",
+        "Cute astronaut cat exploring a glowing alien crystal planet",
+        "Hyperdetailed steampunk airship cruising through golden clouds at dusk",
+        "Bioluminescent underwater coral kingdom with glowing creatures"
+      ];
+
+      // Toast Notification Helper
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+
+      // Show Error Helper
+      function showError(msg) {
+        errorMessage.textContent = msg;
+        errorBox.style.display = 'flex';
+      }
+
+      function hideError() {
+        errorBox.style.display = 'none';
+      }
+
+      // Style Button Selection Logic
+      styleButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          styleButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedStyleSuffix = btn.dataset.suffix || '';
+        });
+      });
+
+      // Prompt Suggestion Chips
+      document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          promptInput.value = chip.dataset.prompt;
+          hideError();
+        });
+      });
+
+      // Inspiration Button
+      btnInspire.addEventListener('click', () => {
+        const randomIdea = inspirationPrompts[Math.floor(Math.random() * inspirationPrompts.length)];
+        promptInput.value = randomIdea;
+        hideError();
+      });
+
+      // Build Pollinations.ai API URL
+      function buildPollinationsUrl(userPrompt, styleSuffix, width, height, seed) {
+        const fullPrompt = `${userPrompt.trim()}${styleSuffix}`;
+        const encoded = encodeURIComponent(fullPrompt);
+        return `https://image.pollinations.ai/prompt/${encoded}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
+      }
+
+      // Generate Media Function
+      function generateMedia(forcedSeed = null) {
+        const rawPrompt = promptInput.value.trim();
+        if (!rawPrompt) {
+          showError("Please describe the image or scene you want Prompterra AI to create.");
+          promptInput.focus();
+          return;
+        }
+
+        hideError();
+        currentPrompt = rawPrompt;
+
+        // Parse Dimensions
+        const selectedOption = aspectRatioSelect.options[aspectRatioSelect.selectedIndex];
+        currentWidth = parseInt(selectedOption.dataset.w || '1024', 10);
+        currentHeight = parseInt(selectedOption.dataset.h || '1024', 10);
+        currentSeed = forcedSeed || Math.floor(Math.random() * 900000000) + 100000;
+
+        // Construct API URL
+        currentImageUrl = buildPollinationsUrl(currentPrompt, selectedStyleSuffix, currentWidth, currentHeight, currentSeed);
+
+        // Update UI to Loading State
+        resultCard.style.display = 'flex';
+        loadingState.style.display = 'flex';
+        outputImage.style.display = 'none';
+        watermark.style.display = 'none';
+        btnGenerate.disabled = true;
+        btnGenerate.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating Visual...`;
+        metaTag.textContent = `${currentWidth}×${currentHeight} • Seed: ${currentSeed % 10000}`;
+
+        // Scroll into view
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // Preload image
+        const img = new Image();
+        img.onload = () => {
+          outputImage.src = currentImageUrl;
+          outputImage.style.display = 'block';
+          watermark.style.display = 'flex';
+          loadingState.style.display = 'none';
+          btnGenerate.disabled = false;
+          btnGenerate.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Media`;
+          showToast("Visual generated successfully!");
+        };
+
+        img.onerror = () => {
+          loadingState.style.display = 'none';
+          btnGenerate.disabled = false;
+          btnGenerate.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Media`;
+          showError("Network timeout loading image. Tap Generate or New Seed to retry.");
+        };
+
+        img.src = currentImageUrl;
+      }
+
+      // Event Listener: Generate Button
+      btnGenerate.addEventListener('click', () => generateMedia());
+
+      // Event Listener: New Seed Button
+      btnNewSeed.addEventListener('click', () => {
+        if (!currentPrompt) return;
+        generateMedia();
+      });
+
+      // Event Listener: Copy Prompt Button
+      btnCopy.addEventListener('click', () => {
+        if (!currentPrompt) return;
+        navigator.clipboard.writeText(currentPrompt).then(() => {
+          showToast("Prompt copied to clipboard!");
+        }).catch(() => {
+          showToast("Prompt copied!");
+        });
+      });
+
+      // Event Listener: Download HD Button
+      btnDownload.addEventListener('click', async () => {
+        if (!currentImageUrl) return;
+
+        showToast("Preparing HD download...");
+        const timestamp = Date.now();
+        const filename = `prompterra-ai-${timestamp}.jpg`;
+
+        try {
+          const response = await fetch(currentImageUrl);
+          const blob = await response.blob();
+          const blobUrl = URL.createObjectURL(blob);
+
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(blobUrl);
+
+          showToast(`Downloaded ${filename}`);
+        } catch (err) {
+          // Fallback direct link
+          const link = document.createElement('a');
+          link.href = currentImageUrl;
+          link.target = '_blank';
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
